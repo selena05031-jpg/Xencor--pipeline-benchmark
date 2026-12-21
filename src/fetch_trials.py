@@ -45,6 +45,7 @@ def flatten(study: dict) -> dict:
     interventions = p.get("armsInterventionsModule", {}).get("interventions", [])
     return {
         "nct_id": ident.get("nctId"),
+        "url": f"https://clinicaltrials.gov/study/{ident.get('nctId')}",
         "title": ident.get("briefTitle"),
         "overall_status": status.get("overallStatus"),
         "start_date": status.get("startDateStruct", {}).get("date"),
